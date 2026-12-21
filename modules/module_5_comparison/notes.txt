@@ -1,0 +1,9 @@
+Module 5: Averages and comparison
+=================================
+INPUT : WAIT_* and COMP_* arrays of all three algorithms
+OUTPUT: AVG_WT_*, AVG_TAT_*, BEST_WT (averages are stored multiplied by 100)
+
+HAND CHECK (sample run)
+ average waiting    FCFS 10.25  SJF 7.00  RR 13.25
+ average turnaround FCFS 16.25  SJF 13.00 RR 19.25
+ winner: SJF

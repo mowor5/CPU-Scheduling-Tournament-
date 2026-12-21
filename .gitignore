@@ -1,0 +1,10 @@
+__pycache__/
+*.exe
+*.com
+*.bin
+*.obj
+*.lst
+*.symbol
+*.debug
+~$*
+.DS_Store

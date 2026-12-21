@@ -1,0 +1,6 @@
+Module 6: Gantt chart and final results
+=======================================
+INPUT : everything produced by Modules 1 to 5
+OUTPUT: the screen (input summary, Gantt chart and table per algorithm, final comparison, winner)
+
+See ../../docs/sample_output.txt for the expected screen of the sample run.

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" font-family="Georgia, serif">
+<rect width="900" height="250" fill="#14213d"/>
+<text x="50" y="80" font-size="38" fill="#fbfaf7">CPU Scheduling Tournament</text>
+<text x="50" y="112" font-size="17" fill="#d6bd8b">FCFS, SJF and Round Robin in 8086 Assembly</text>
+<path fill="#4a6fa5" d="M50 140h198v24H50zM250 140h198v24H250zM450 140h198v24H450zM650 140h200v24H650z"/>
+<path fill="#2a7f6f" d="M50 170h98v24H50zM150 170h198v24H150zM350 170h232v24H350zM584 170h266v24H584z"/>
+<path fill="#7d4e7e" d="M50 200h131v24H50zM183 200h131v24H183zM316 200h131v24H316zM449 200h98v24H449zM549 200h65v24H549zM616 200h131v24H616zM749 200h101v24H749z"/>
+</svg>

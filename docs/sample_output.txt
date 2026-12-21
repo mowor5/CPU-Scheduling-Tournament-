@@ -1,0 +1,98 @@
+Expected screen output of main.asm for the sample run
+(bursts 6, 8, 7, 3 and time quantum 4). Calculated from the same steps as the program.
+
+  ********************************************************
+  *                                                      *
+  *              CPU SCHEDULING TOURNAMENT               *
+  *            FCFS  vs  SJF  vs  Round Robin            *
+  *                                                      *
+  ********************************************************
+
+  ============== ENTER INPUT ==============
+
+  Enter number of processes (1-5): 4
+  Enter burst time of P1 (1-99): 6
+  Enter burst time of P2 (1-99): 8
+  Enter burst time of P3 (1-99): 7
+  Enter burst time of P4 (1-99): 3
+  Enter time quantum (1-99): 4
+
+  ============== INPUT SUMMARY ============
+
+  Process   Burst
+  ----------------
+  P1        6
+  P2        8
+  P3        7
+  P4        3
+
+  Time Quantum : 4
+
+  Time Complexity (Input): O(N) - one burst time per process
+
+  ======= 1. FCFS (First Come First Serve) =======
+
+  Gantt Chart:
+  | P1 | P2 | P3 | P4 |
+  0    6    14   21   24
+
+  Process   Burst   Completion   Turnaround   Waiting
+  ---------------------------------------------------
+  P1        6       6            6            0
+  P2        8       14           14           6
+  P3        7       21           21           14
+  P4        3       24           24           21
+
+  Average Turnaround Time : 16.25
+  Average Waiting Time    : 10.25
+
+  Time Complexity: O(N) - one pass over the processes
+
+  ======= 2. SJF (Shortest Job First) ============
+
+  Gantt Chart:
+  | P4 | P1 | P3 | P2 |
+  0    3    9    16   24
+
+  Process   Burst   Completion   Turnaround   Waiting
+  ---------------------------------------------------
+  P4        3       3            3            0
+  P1        6       9            9            3
+  P3        7       16           16           9
+  P2        8       24           24           16
+
+  Average Turnaround Time : 13.00
+  Average Waiting Time    : 7.00
+
+  Time Complexity: O(N^2) - bubble sort, N-1 passes
+
+  ======= 3. ROUND ROBIN =========================
+
+  Gantt Chart:
+  | P1 | P2 | P3 | P4 | P1 | P2 | P3 |
+  0    4    8    12   15   17   21   24
+
+  Process   Burst   Completion   Turnaround   Waiting
+  ---------------------------------------------------
+  P1        6       17           17           11
+  P2        8       21           21           13
+  P3        7       24           24           17
+  P4        3       15           15           12
+
+  Average Turnaround Time : 19.25
+  Average Waiting Time    : 13.25
+
+  Time Complexity: O(S) - S = slices = (sum of bursts / quantum) + N
+  Slices (S) = 7
+
+  ============== FINAL COMPARISON =========
+
+  Algorithm         Avg Waiting   Avg Turnaround
+  ------------------------------------------------
+  FCFS              10.25         16.25
+  SJF               7.00          13.00
+  Round Robin       13.25         19.25
+
+  ========================================================
+   WINNER: SJF - lowest average waiting time
+  ========================================================

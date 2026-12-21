@@ -1,0 +1,7 @@
+Module 1: Input and data storage
+================================
+INPUT : keyboard (process count 1-5, burst times 1-99, quantum 1-99)
+OUTPUT: N, PROC_ID, BURST, ORIG_BURST, QUANTUM
+RULES : invalid or out-of-range input is rejected and asked again.
+
+HAND CHECK (sample run): N=4, bursts 6 8 7 3, quantum 4

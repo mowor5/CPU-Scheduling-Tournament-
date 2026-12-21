@@ -1,0 +1,10 @@
+Module 4: Round Robin
+=====================
+INPUT : ORIG_BURST, QUANTUM, N
+OUTPUT: REMAIN, SEQ_RR, RR_END, SLICES, WAIT_RR, COMP_RR
+
+HAND CHECK (sample run, bursts 6 8 7 3, quantum 4)
+ order P1 P2 P3 P4 P1 P2 P3  (7 slices)
+ slice ends 4 8 12 15 17 21 24
+ waiting (P1..P4)    11 13 17 12 -> average 13.25
+ completion (P1..P4) 17 21 24 15 -> average turnaround 19.25

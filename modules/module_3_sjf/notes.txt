@@ -1,0 +1,9 @@
+Module 3: SJF (non-preemptive)
+==============================
+INPUT : ORIG_BURST, PROC_ID, N
+OUTPUT: SORT_ID, SORT_BURST, SEQ_SJF, WAIT_SJF, COMP_SJF, END_SJF
+
+HAND CHECK (sample run, bursts 6 8 7 3)
+ order P4 P1 P3 P2
+ waiting (P1..P4)    3 16 9 0   -> average 7.00
+ completion (P1..P4) 9 24 16 3  -> average turnaround 13.00

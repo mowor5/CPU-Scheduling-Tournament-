@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPU Scheduling Tournament</title><style>
+:root{color-scheme:light dark;--bg:#fbfaf7;--ink:#14213d;--line:#d9d5ca;--gold:#8c6d38}
+@media(prefers-color-scheme:dark){:root{--bg:#0f182c;--ink:#ece8df;--line:#2c3853;--gold:#d6bd8b}}
+body{margin:0 auto;max-width:56rem;padding:3rem 1.25rem;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+h1{font:400 2.4rem/1.2 Georgia,serif;margin:0}label{display:inline-block;margin:0 1rem 1rem 0}
+input{display:block;font:inherit;padding:.4rem;background:transparent;color:inherit;border:0;border-bottom:2px solid var(--gold);width:12rem}
+.lane{display:flex;height:2.4rem;gap:2px}.lane span{color:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:.8rem}
+#win{font:1.5rem Georgia,serif;color:var(--gold);border-top:1px solid var(--line);padding-top:1rem}
+</style></head><body>
+<h1>CPU Scheduling Tournament</h1>
+<p>Enter up to five burst times and watch three schedulers compete. All processes arrive at time 0. This page mirrors the logic of the 8086 program.</p>
+<label>Burst times, separated by spaces<input id="b" value="6 8 7 3"></label><label>Time quantum<input id="q" value="4" inputmode="numeric"></label>
+<div id="out" aria-live="polite"></div>
+<script>
+const $=id=>document.getElementById(id),C=['#4a6fa5','#2a7f6f','#7d4e7e','#8c6d38','#a0524d'];
+function run(b,q,order){const left=[...b],queue=[...order],s=[];let t=0;
+ while(queue.length){const i=queue.shift(),r=Math.min(q,left[i]);t+=r;left[i]-=r;s.push([i,r,t]);if(left[i])queue.push(i)}return s}
+function draw(){
+ const b=$('b').value.trim().split(/[\s,]+/).map(Number),q=Number($('q').value),ok=v=>Number.isInteger(v)&&v>=1&&v<=99;
+ if(b.length>5||!b.every(ok)||!ok(q)){$('out').textContent='Use 1 to 5 burst times and a quantum, each a whole number from 1 to 99.';return}
+ const id=b.map((_,i)=>i),sum=b.reduce((a,c)=>a+c),sorted=[...id].sort((x,y)=>b[x]-b[y]);
+ const res=[['FCFS',run(b,99,id)],['SJF',run(b,99,sorted)],['Round Robin',run(b,q,id)]].map(([n,s])=>{
+  const end={};s.forEach(x=>end[x[0]]=x[2]);return{n,s,w:(Object.values(end).reduce((a,c)=>a+c)-sum)/b.length}});
+ const best=Math.min(...res.map(r=>r.w));
+ $('out').innerHTML=res.map(r=>`<p><b>${r.n}</b>, average waiting ${r.w.toFixed(2)}, turnaround ${(r.w+sum/b.length).toFixed(2)}</p><div class="lane">`+
+  r.s.map(([i,d,t])=>`<span style="flex:${d} 0 0;background:${C[i]}" title="P${i+1}: ${t-d} to ${t}">P${i+1}</span>`).join('')+'</div>').join('')+
+  `<p id="win">Winner: ${res.filter(r=>r.w===best).map(r=>r.n).join(' and ')}</p>`}
+$('b').oninput=$('q').oninput=draw;draw();
+</script></body></html>

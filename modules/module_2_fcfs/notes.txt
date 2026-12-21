@@ -1,0 +1,9 @@
+Module 2: FCFS
+==============
+INPUT : ORIG_BURST, N
+OUTPUT: SEQ_FCFS, WAIT_FCFS, COMP_FCFS, END_FCFS
+
+HAND CHECK (sample run, bursts 6 8 7 3)
+ order P1 P2 P3 P4
+ waiting    0 6 14 21   -> average 10.25
+ completion 6 14 21 24  -> average turnaround 16.25

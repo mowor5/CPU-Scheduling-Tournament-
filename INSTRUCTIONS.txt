@@ -1,0 +1,68 @@
+CPU SCHEDULING TOURNAMENT - HOW TO RUN
+======================================
+
+WHAT YOU NEED
+  - EMU8086 (8086 emulator and assembler) on Windows.
+  - The file src/main.asm.
+
+STEP BY STEP
+  1. Start EMU8086.
+  2. Choose File > Open and select src/main.asm.
+  3. Click "Emulate". The assembler checks the code and opens the
+     emulator window together with the black output screen.
+  4. Click "Run" in the emulator window.
+  5. In the black output screen, answer the questions:
+       Enter number of processes (1-5):      e.g. 4
+       Enter burst time of P1 (1-99):        e.g. 6
+       Enter burst time of P2 (1-99):        e.g. 8
+       Enter burst time of P3 (1-99):        e.g. 7
+       Enter burst time of P4 (1-99):        e.g. 3
+       Enter time quantum (1-99):            e.g. 4
+     Press Enter after each number.
+  6. The program prints the results and ends. If the output is longer
+     than the screen it scrolls; the winner is shown at the very end.
+
+SAMPLE INPUT AND EXPECTED RESULT
+  Processes: 4      Bursts: 6 8 7 3      Quantum: 4
+  Average waiting time:   FCFS 10.25   SJF 7.00   Round Robin 13.25
+  Winner: SJF
+  The complete expected screen is in docs/sample_output.txt.
+
+HOW TO READ THE OUTPUT
+  Gantt chart   Each block is one process running. The numbers under the
+                blocks are times: the left edge is the start time and the
+                right edge is the end time.
+  Table         Burst, Completion, Turnaround (= completion, because every
+                process arrives at time 0) and Waiting time per process.
+                Waiting = Turnaround - Burst.
+  Averages      Average turnaround and waiting time of the algorithm.
+  Complexity    The time complexity of the algorithm is printed under it.
+  Winner        The algorithm with the lowest average waiting time.
+                A tie lists every winner.
+
+INPUT RULES
+  - Process count: 1 to 5.
+  - Burst time and time quantum: whole numbers from 1 to 99.
+  - Zero, negative numbers, letters or empty input are rejected and the
+    question is asked again.
+
+TEST CASES (expected average waiting time: FCFS / SJF / Round Robin)
+  T1  1 process, burst 5, quantum 4         0.00 / 0.00 / 0.00
+  T2  4 processes 5 5 5 5, quantum 4        7.50 / 7.50 / 13.50
+  T3  6 8 7 3, quantum 4                    10.25 / 7.00 / 13.25
+  T4  6 8 7 3, quantum 20                   10.25 / 7.00 / 10.25
+  T5  6 8 7 3, quantum 1                    10.25 / 7.00 / 13.50
+  T6  2 9 4 7 3, quantum 3                  10.00 / 6.40 / 11.60
+  T7  burst 0 or a letter                   rejected, asked again
+  T8  process count 0 or 6                  rejected, asked again
+
+TIPS AND TROUBLESHOOTING
+  - Set the size of the output window BEFORE pressing Run. EMU8086 can lose
+    some text if the window is resized or maximised while the program runs.
+    Use the default size for demos and screenshots.
+  - If the program feels slow, move the step delay slider in the emulator
+    window to the fastest value.
+  - To run again, click "Reload" in the emulator window, then "Run".
+  - "Undefined symbol" or similar errors: make sure you opened main.asm
+    itself, not one of the module_code.asm excerpts.
+
