@@ -63,10 +63,7 @@ Run the tests with `python -m unittest discover tools`. They check the Python mo
 
 All processes arrive at time 0. There are no priorities, preemptive SJF or I/O waits.
 
-## Team
 
-Mahnoor Irfan (modules 1, 3, 5) and Momina Habib (modules 2, 4, 6).
-BSSE/Cyber, CS2151s COAL Lab, HIFA Tameer-e-Millat University. Instructor: Mr. Hammad Ahmed Abbasi.
 
 ## License
 
